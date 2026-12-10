@@ -1,0 +1,53 @@
+{
+  "name": "Skilly - Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c707ff15-ef48-4417-aaf2-993a32545c41",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "you@example.com",
+        "subject": "🚨 Skilly - Execution Failed",
+        "message": "=\n<h1 style=\"color: #dc2626;\">\n  Workflow Execution Failed\n</h1>\n\n<h2>Skilly</h2>\n\n<p>An error occurred during the automated workflow execution.</p>\n\n<hr>\n\n<h3>Error Details</h3>\n\n<p><b>Workflow:</b>\n{{ $json.workflow?.name || 'Unknown' }}</p>\n\n<p><b>Failed Node:</b>\n{{ $json.execution?.lastNodeExecuted || $json.trigger?.error?.node?.name || 'Unknown' }}</p>\n\n<p><b>Execution ID:</b>\n{{ $json.execution?.id || 'N/A' }}</p>\n\n<p><b>Detected At:</b>\n{{ $now.setZone('Asia/Jerusalem').toFormat('dd/MM/yyyy HH:mm:ss') }}</p>\n\n<p><b>Error Message:</b></p>\n\n<p style=\"background:#fee2e2; padding:15px; color:#991b1b;\">\n{{ $json.execution?.error?.message || $json.trigger?.error?.message || 'Unknown error' }}\n</p>\n\n<hr>\n\n<h3>Recommended Action</h3>\n\n<p>Review the failed execution before retrying the workflow.</p>\n\n<p><b>Execution URL:</b>\n{{ $json.execution?.url || 'Check the n8n Executions tab' }}</p>\n\n<hr>\n\n<p style=\"color:gray;\">\nAutomated notification | Skilly Error Handler\n</p>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        192,
+        0
+      ],
+      "id": "1625e9b5-cb04-4542-9004-7d19c39ba38f",
+      "name": "Send a message"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": []
+}
