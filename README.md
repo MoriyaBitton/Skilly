@@ -122,4 +122,42 @@ The screenshots included in this repository use illustrative sample data and are
 3. Create a Google Sheets spreadsheet with three worksheets:
    - Market Analysis
    - Learning Plan
-   -
+   - Job History
+4. Configure the spreadsheet and worksheet references in the relevant nodes using the exported column mappings.
+5. Update the candidate profile, CV, professional interests, and target roles in the Edit Fields node.
+6. Configure the recipient email address in both workflows.
+7. Assign the Error Handler workflow in the main workflow settings.
+8. Run the workflow manually to validate the configuration.
+9. Activate the weekly schedule.
+
+The public exports require environment-specific configuration before execution.
+
+## Current Limitations
+
+- AI processing depends on external API availability and rate limits.
+- Reports are generated when new relevant jobs are available.
+- Google Sheets does not provide transactional guarantees across workflow branches.
+- Skill verification reflects available CV evidence rather than definitive proof of proficiency.
+
+## Future Development
+
+### PostgreSQL Integration
+
+Replace Google Sheets as the primary storage layer to improve scalability, data integrity, transaction management, and recovery from partial failures.
+
+### GitHub Integration
+
+Analyze the user's repositories and source code to:
+
+- Identify technical skills demonstrated through practical projects.
+- Verify skills described in the user's CV.
+- Discover skills missing from the CV.
+- Recommend relevant portfolio projects for specific job opportunities.
+
+## Author
+
+**Moriya Bitton**
+
+Built as part of the PLACE-IL Quest.
+
+Skilly — Understand the market. Identify your gaps. Build your skills.
